@@ -35,7 +35,31 @@ footer a { color:var(--accent); }
     <h2>Graphs</h2>
     <p>65 problems across 8 patterns (52 solved, plus 13 recent Google and Microsoft questions you have not solved yet, marked on the page): DFS/BFS, grid flood fill, multi-source BFS, bipartite, Union-Find, topological sort and Dijkstra. Watch the queue, visited set and distances change as the Java runs.</p>
   </a>
+  <!-- More patterns: each one ships its own card in dsa/cards/<slug>.js, so adding a pattern never edits this file. -->
+  <div id="more"></div>
   <footer><a href="/">← shubhamchaudhary.me</a></footer>
+<script>
+(function () {
+  var order = ["dynamic-programming", "trees", "linked-list", "two-pointers", "sliding-window", "hashing", "backtracking",
+               "stack", "heap", "arrays-strings", "bit-manipulation", "trie", "math", "prefix-sum", "greedy", "sorting",
+               "segment-tree-design"];
+  var more = document.getElementById("more");
+  window.DSA_CARD = function (c) {
+    var slot = document.getElementById("slot-" + c.slug);
+    if (!slot) return;
+    var a = document.createElement("a");
+    a.className = "card"; a.href = c.slug + "/";
+    var h = document.createElement("h2"); h.textContent = c.title;
+    var p = document.createElement("p"); p.textContent = c.text;
+    a.appendChild(h); a.appendChild(p); slot.appendChild(a);
+  };
+  order.forEach(function (slug) {
+    var slot = document.createElement("div"); slot.id = "slot-" + slug; more.appendChild(slot);
+    var s = document.createElement("script"); s.src = "cards/" + slug + ".js"; s.onerror = function () { s.remove(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
 </main>
 </body>
 </html>
