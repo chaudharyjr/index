@@ -1,0 +1,118 @@
+/* Book-page theme for /dsa/ (inspired by Practical Typography).
+   Loaded after each page's own <style>, so it only overrides colours, type and shapes.
+   Light follows the device by default; theme.js lets the reader pin light or dark. */
+@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+SC:wght@400;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap");
+
+:root:not([data-theme="dark"]) {
+  --bg: #ffffff; --surface: #ffffff; --ink: #111111; --muted: #6b6b6b; --line: #d6d6d6;
+  --accent: #8a5a00; --blue: #2f5fa8; --green: #2f6b34; --purple: #6b4a8a; --red: #a32a22;
+  --land: #ece3cc; --water: #f5f5f2; --wall: #2b2b2b; --wall-ink: #d6d6d6;
+  --vis: #dfe7f3; --front: #f8efd2; --cur: #f4dfbf; --found: #e9c766; --found-ink: #111111;
+  --ok-bg: #e8f1e6; --bad-bg: #f7e2df; --gone-bg: #f0f0ed; --gone-ink: #a8a8a4;
+  --c0: #dfe7f3; --c1: #e3eedf; --c2: #f5e2cf; --c3: #e9e0f0; --c4: #f6ecc8; --c5: #f3dde3;
+  --edge: #9a9a96; --node: #ffffff;
+  --code-bg: #f7f7f4; --code-ink: #111111; --code-hi: #f4e6c4; --code-hi-ink: #111111; --code-fn: #6b6b6b; --code-dim: #8c8c8c;
+  --low: #2f5fa8; --mid: #8a5a00; --high: #2f6b34; --alt: #6b4a8a;
+  --ok: #2f6b34; --bad: #a32a22; --band: #eef2f8; --band2: #f2edf5; --hot-bg: #f4dfbf;
+  --fx-ink: #111111; --fx-line: #c8c8c4; --fx-cell: #ffffff; --fx-water: #e3ebf3; --fx-land: #ece3cc; --fx-wall: #2b2b2b;
+  --fx-hl: #e9c766; --fx-a: #dfe7f3; --fx-b: #f5e2cf; --fx-c: #e3eedf; --fx-d: #e9e0f0; --fx-bad: #f1c9c3; --fx-dim: #efefec;
+  --fx-node: #ffffff; --fx-nodeline: #555555; --fx-edge: #888888; --fx-accent: #8a5a00; --fx-red: #a32a22; --fx-blue: #2f5fa8;
+  --fx-small: #6b6b6b; --fx-wl: #6b4a8a; --fx-walltext: #e9e9e9;
+  --fx-sq1: rgba(163,42,34,.30); --fx-sq2: rgba(47,95,168,.30); --fx-circ: rgba(47,95,168,.16);
+  --tag-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1c1b19; --surface: #1c1b19; --ink: #ebe7df; --muted: #9a958b; --line: #3a3833;
+  --accent: #d9b25c; --blue: #8fb0e0; --green: #9cc38f; --purple: #b9a0d8; --red: #e48a7e;
+  --land: #4a4230; --water: #232220; --wall: #0e0e0d; --wall-ink: #6f6a62;
+  --vis: #2a3445; --front: #3a321f; --cur: #4a3920; --found: #c9a24a; --found-ink: #111111;
+  --ok-bg: #26301f; --bad-bg: #3a2522; --gone-bg: #262522; --gone-ink: #5c5850;
+  --c0: #2a3445; --c1: #283322; --c2: #44331f; --c3: #362c45; --c4: #3e3820; --c5: #432a32;
+  --edge: #6f6a62; --node: #1c1b19;
+  --code-bg: #232220; --code-ink: #ebe7df; --code-hi: #3d3322; --code-hi-ink: #f3e6c8; --code-fn: #9a958b; --code-dim: #77726a;
+  --low: #8fb0e0; --mid: #d9b25c; --high: #9cc38f; --alt: #b9a0d8;
+  --ok: #9cc38f; --bad: #e48a7e; --band: #262d38; --band2: #2d2833; --hot-bg: #4a3920;
+  --fx-ink: #ebe7df; --fx-line: #4a4740; --fx-cell: #1c1b19; --fx-water: #22303f; --fx-land: #4a4230; --fx-wall: #0e0e0d;
+  --fx-hl: #8a6d22; --fx-a: #2a3445; --fx-b: #44331f; --fx-c: #283322; --fx-d: #362c45; --fx-bad: #5a2e2a; --fx-dim: #2b2a27;
+  --fx-node: #1c1b19; --fx-nodeline: #a8a39a; --fx-edge: #8f8a80; --fx-accent: #d9b25c; --fx-red: #e48a7e; --fx-blue: #8fb0e0;
+  --fx-small: #9a958b; --fx-wl: #b9a0d8; --fx-walltext: #6f6a62;
+  --fx-sq1: rgba(228,138,126,.30); --fx-sq2: rgba(143,176,224,.30); --fx-circ: rgba(143,176,224,.16);
+  --tag-ink: #111111;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1c1b19; --surface: #1c1b19; --ink: #ebe7df; --muted: #9a958b; --line: #3a3833;
+  --accent: #d9b25c; --blue: #8fb0e0; --green: #9cc38f; --purple: #b9a0d8; --red: #e48a7e;
+  --land: #4a4230; --water: #232220; --wall: #0e0e0d; --wall-ink: #6f6a62;
+  --vis: #2a3445; --front: #3a321f; --cur: #4a3920; --found: #c9a24a; --found-ink: #111111;
+  --ok-bg: #26301f; --bad-bg: #3a2522; --gone-bg: #262522; --gone-ink: #5c5850;
+  --c0: #2a3445; --c1: #283322; --c2: #44331f; --c3: #362c45; --c4: #3e3820; --c5: #432a32;
+  --edge: #6f6a62; --node: #1c1b19;
+  --code-bg: #232220; --code-ink: #ebe7df; --code-hi: #3d3322; --code-hi-ink: #f3e6c8; --code-fn: #9a958b; --code-dim: #77726a;
+  --low: #8fb0e0; --mid: #d9b25c; --high: #9cc38f; --alt: #b9a0d8;
+  --ok: #9cc38f; --bad: #e48a7e; --band: #262d38; --band2: #2d2833; --hot-bg: #4a3920;
+  --fx-ink: #ebe7df; --fx-line: #4a4740; --fx-cell: #1c1b19; --fx-water: #22303f; --fx-land: #4a4230; --fx-wall: #0e0e0d;
+  --fx-hl: #8a6d22; --fx-a: #2a3445; --fx-b: #44331f; --fx-c: #283322; --fx-d: #362c45; --fx-bad: #5a2e2a; --fx-dim: #2b2a27;
+  --fx-node: #1c1b19; --fx-nodeline: #a8a39a; --fx-edge: #8f8a80; --fx-accent: #d9b25c; --fx-red: #e48a7e; --fx-blue: #8fb0e0;
+  --fx-small: #9a958b; --fx-wl: #b9a0d8; --fx-walltext: #6f6a62;
+  --fx-sq1: rgba(228,138,126,.30); --fx-sq2: rgba(143,176,224,.30); --fx-circ: rgba(143,176,224,.16);
+  --tag-ink: #111111;
+  color-scheme: dark;
+}
+:root {
+  --sans: "Alegreya", Georgia, "Times New Roman", serif;
+  --caps: "Alegreya SC", "Alegreya", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* type */
+body { font-size: 18px; line-height: 1.5; font-variant-numeric: oldstyle-nums; }
+.eyebrow { font: 400 17px var(--caps); text-transform: lowercase; letter-spacing: .01em; color: var(--muted); }
+.eyebrow a { color: var(--ink); text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
+.family { display: inline-block; min-width: min(100%, 240px); margin-top: 22px; padding-top: 6px; border-top: 2px solid var(--ink);
+  font: 400 17px var(--caps); text-transform: lowercase; color: var(--ink); }
+h1 { font-weight: 700; font-size: clamp(26px, 4.4vw, 36px); line-height: 1.15; letter-spacing: -.005em; }
+h1 .lvl { border: 0; padding: 0; font-style: italic; font-weight: 400; font-size: 18px; color: var(--muted); }
+.sub { font-variant-numeric: normal; }
+.todo { border-radius: 0; font-family: var(--caps); text-transform: lowercase; letter-spacing: 0; font-size: 14px; }
+.todo-btn { border-radius: 0; font-family: var(--sans); font-size: 14px; }
+.todo-note { font-style: italic; font-size: 15px; }
+
+/* flat, ruled panels instead of rounded cards */
+.stage, .caption { border-radius: 0; }
+.caption .tag { font: 700 17px var(--caps); text-transform: lowercase; letter-spacing: .01em; color: var(--ink); }
+.caption p { font-size: 19px; line-height: 1.5; max-width: 36em; hyphens: auto; }
+.card h2 { font: 700 18px var(--caps); text-transform: lowercase; letter-spacing: .01em; color: var(--ink); margin-top: 22px; }
+.card p { font-size: 19px; line-height: 1.5; max-width: 36em; hyphens: auto; }
+.card .ctag { font: italic 400 16px var(--sans); color: var(--muted); }
+.card pre, .code { border-radius: 0; border-left: 2px solid var(--ink); }
+.code .ln.hi { border-left-color: var(--accent); }
+.stmt p { font-size: 19px; line-height: 1.5; max-width: 36em; hyphens: auto; }
+.stmt ul { font-size: 18px; }
+.stmt code { background: none; padding: 0; font-size: .86em; }
+.stmt .exh { font: 700 17px var(--caps); text-transform: lowercase; letter-spacing: .01em; opacity: 1; }
+.stmt figcaption { font-style: italic; font-size: 14px; }
+
+/* cells, chips and numbers stay in the mono face with lining figures */
+.cell, .chip, .var b, .pile b, .status, .count, .result b { font-family: var(--mono); font-variant-numeric: tabular-nums lining-nums; }
+.cell { border-radius: 2px; font-weight: 600; }
+.chip, .legend i, .iconbtn, .picker select { border-radius: 0; }
+.var small, .dsrow .nm, .panel .ptitle { font-family: var(--mono); }
+.legend { font-size: 14px; }
+
+/* controls */
+.controls button, .controls select, .iconbtn, .picker select { border-radius: 0; font-family: var(--sans); font-size: 16px; font-weight: 500; }
+.controls button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.hint { font-style: italic; font-size: 14px; }
+
+/* theme switch added by theme.js */
+.themesw { display: inline-flex; gap: 2px; font: 400 15px var(--caps); text-transform: lowercase; }
+.themesw button { font: inherit; color: var(--muted); background: none; border: 0; padding: 6px 8px; cursor: pointer; min-height: 36px; }
+.themesw button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.themesw button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* small labels on cells and nodes: dark text on the lighter night colours */
+.tags span, .tg { color: var(--tag-ink); }
+.graph .tagt { fill: var(--tag-ink); }
