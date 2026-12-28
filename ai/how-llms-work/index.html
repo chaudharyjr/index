@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs Work · Agentic AI</title>
+<meta name="description" content="How large language models work in 21 concepts, each with a line to remember, a diagram and a recall question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../dsa/theme.css">
+<script src="../../dsa/theme.js"></script>
+<style>
+/* Same book page as /dsa/: titles in the margin, text and flat ruled figures in the column. */
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+main { max-width: 1000px; margin: 0 auto; padding: 56px 22px 48px; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--muted); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 40px; }
+.mg { text-align: right; }
+.ttl { border-top: 2px solid var(--ink); padding-top: 6px; font-weight: 700; font-size: 24px; line-height: 1.2; text-transform: lowercase; margin: 0; }
+.mg i { display: block; margin-top: 4px; line-height: 1.3; }
+.mg .themesw { margin-top: 18px; justify-content: flex-end; flex-wrap: wrap; }
+.idea .mg { color: var(--muted); font-style: italic; padding-top: 3px; }
+.tx { max-width: 36em; }
+.tx p { margin: 0 0 12px; hyphens: auto; }
+.tx .lede { font-size: 20px; margin-bottom: 20px; }
+.src { color: var(--muted); font-size: 16px; }
+section { margin-top: 64px; scroll-margin-top: 16px; }
+.head { margin-bottom: 20px; }
+.idea { margin-bottom: 44px; }
+h3 { font-weight: 700; font-size: 23px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+
+ol.toc { list-style: none; margin: 28px 0 0; padding: 0; }
+.toc a { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; text-decoration: none; }
+.toc b { font: 700 19px var(--caps); text-transform: lowercase; }
+.toc a::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--muted); transform: translateY(-4px); }
+.toc span { order: 2; color: var(--muted); }
+.toc a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+figure { margin: 18px 0 0; padding: 18px 0 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+figcaption { margin-top: 12px; font-style: italic; font-size: 16px; line-height: 1.4; color: var(--muted); }
+svg { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; --panel: var(--vis); --sky: var(--blue); --hot: var(--accent); }
+svg text { fill: currentColor; font: 15px var(--sans); }
+svg .b { font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+thead th { font: 700 16px var(--caps); text-transform: lowercase; }
+code { font: .84em var(--mono); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips span { font: 600 13px/1.5 var(--mono); border: 1px solid var(--line); padding: 4px 8px; }
+.chips .h { background: var(--cur); border-color: var(--accent); }
+.fun { display: grid; gap: 4px; justify-items: center; }
+.fun div { background: var(--vis); padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.3; }
+.fun .end { background: var(--found); color: var(--found-ink); font-weight: 700; }
+.bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 36px; gap: 8px; align-items: center; margin: 7px 0; font: 13px var(--mono); }
+.bar i { display: block; height: 18px; background: var(--vis); transition: width .5s; }
+.bar.ok i { background: var(--found); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; font-size: 17px; line-height: 1.45; }
+.pair > div { border-left: 2px solid var(--line); padding-left: 12px; }
+.pair > .win { border-left-color: var(--accent); }
+.pair h4 { margin: 0 0 4px; font: 700 17px/1.25 var(--caps); text-transform: lowercase; }
+.hot { color: var(--accent); font-weight: 700; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { padding: 8px 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps .x { background: var(--front); padding: 10px 12px; border: 0; font-style: italic; }
+.dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; max-width: 380px; margin: 0 auto; }
+.dots i { border: 1px solid var(--line); font: 600 13px/34px var(--mono); text-align: center; color: var(--muted); }
+.dots .g { background: var(--ok-bg); border-color: var(--green); color: var(--ink); }
+.dots .best { background: var(--found); border-color: var(--ink); color: var(--found-ink); }
+button { font: 500 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); min-height: 44px; padding: 8px 16px; margin-top: 12px; cursor: pointer; }
+button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button:disabled { opacity: .4; cursor: default; }
+.dry .status { font: 700 15px/1.5 var(--mono); text-align: center; margin-bottom: 12px; }
+.dry .chips { min-height: 126px; align-content: flex-start; }
+.dry .cap { margin: 14px 0 0; min-height: 4.5em; }
+.dry .ctl { display: flex; gap: 10px; align-items: center; }
+.dry .count { margin-left: auto; color: var(--muted); font: 14px var(--mono); }
+.sm { font: 700 18px var(--caps); text-transform: lowercase; margin: 0 0 6px; }
+.rem { font-size: 21px; font-style: italic; line-height: 1.35; }
+.toc li { margin-bottom: 12px; }
+.toc p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.4; }
+ol.min { margin: 0 0 8px; padding-left: 22px; }
+.min li { padding: 3px 0; }
+.min a { text-decoration: none; }
+.min a:hover { text-decoration: underline; }
+.mode { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; margin-top: 24px; }
+.mode button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mode p { flex-basis: 100%; margin: 8px 0 0; }
+/* recall: titles and questions only; opening a question brings its explanation back */
+.recall .exp, .recall .sm, .recall .min { display: none; }
+.recall .idea { margin-bottom: 20px; }
+.recall .idea .tx { display: flex; flex-direction: column; }
+.recall .idea .exp { order: 2; }
+.recall details[open] { border-bottom: 0; }
+.recall .idea:has(details[open]) .exp { display: block; margin-top: 8px; }
+.idea details { margin-top: 0; }
+details { border-top: 0; }
+.idea details { border-bottom: 1px solid var(--line); }
+summary { padding: 11px 0; cursor: pointer; font-weight: 700; }
+footer { margin-top: 56px; }
+footer a { font-family: var(--caps); text-transform: lowercase; text-decoration: none; }
+@media (max-width: 720px) {
+  main { padding-top: 32px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .mg { text-align: left; }
+  .top .mg { margin-bottom: 20px; }
+  .head .mg { margin-bottom: 4px; }
+  .mg .themesw { justify-content: flex-start; margin-left: -8px; }
+  .pair { gap: 0 14px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs></svg>
+<div class="row top">
+  <div class="mg" data-theme-slot>
+    <div class="eyebrow"><a href="../">← Agentic AI</a></div>
+    <h1 class="ttl">How LLMs work</h1>
+    <i>21 concepts to keep</i>
+  </div>
+  <div class="tx">
+    <h2 class="sm">In one minute</h2>
+    <ol class="min"><li><a href="#building">It predicts the next token, one at a time.</a></li><li><a href="#building">Its knowledge is a blurry, compressed copy of the internet.</a></li><li><a href="#assistant">Its manners come from imitating expert human labelers.</a></li><li><a href="#fails">Only what is in the context window is remembered exactly.</a></li><li><a href="#fails">Each token gets little computation, so let it work step by step.</a></li><li><a href="#rl">Its reasoning skill comes from practice against checkable answers.</a></li></ol>
+    <div class="mode" role="group" aria-label="Page mode"><button id="mread" aria-pressed="true">Read</button><button id="mrecall" aria-pressed="false">Recall</button><p class="src" id="mnote"></p></div>
+    <ol class="toc">
+      <li><a href="#building"><b>Building the model</b><span>7</span></a><p>Three stages, tokens, training data, training and loss, parameters and the Transformer, inference, base model</p></li>
+      <li><a href="#assistant"><b>Making it an assistant</b><span>2</span></a><p>Supervised fine-tuning, chat format</p></li>
+      <li><a href="#fails"><b>How it thinks and fails</b><span>7</span></a><p>Hallucination, tool use, two kinds of memory, no lasting self, tokens to think, spelling and counting, uneven skill</p></li>
+      <li><a href="#rl"><b>Learning by practice</b><span>5</span></a><p>Reinforcement learning, thinking models, imitation against practice, RLHF, gaming the judge</p></li>
+      <li><a href="#use"><b>Using it well</b><span></span></a></li>
+      <li><a href="#java"><b>In Java terms</b><span></span></a></li>
+    </ol>
+  </div>
+</div>
+
+<section id="building">
+<div class="row head"><div class="mg"><h2 class="ttl">Building the model</h2><i>From raw text to a next-token predictor</i></div></div>
+<div class="row idea"><div class="mg">1</div><div class="tx"><h3>Three stages</h3>
+<div class="exp"><p class="rem">Read everything, study worked examples, then practise.</p>
+<p>An LLM is trained in three passes, and each one explains a different part of how it behaves. Pre-training gives it knowledge, fine-tuning gives it manners, and reinforcement learning gives it problem-solving skill.</p>
+<figure><table><thead><tr><th>Stage</th><th>Learns from</th><th>You get</th></tr></thead><tbody><tr><td><strong>Pre-training</strong><br>reading the textbook</td><td>Internet text</td><td>A base model</td></tr><tr><td><strong>Fine-tuning</strong><br>studying worked solutions</td><td>Ideal conversations</td><td>An assistant</td></tr><tr><td><strong>Reinforcement learning</strong><br>doing the exercises</td><td>Problems with checkable answers</td><td>A thinking model</td></tr></tbody></table></figure></div>
+<details><summary>What are the three training stages, and what does each one add?</summary><p>Pre-training adds knowledge, supervised fine-tuning adds the assistant behaviour, and reinforcement learning adds problem-solving.</p></details></div></div>
+<div class="row idea"><div class="mg">2</div><div class="tx"><h3>Tokens</h3>
+<div class="exp"><p class="rem">The model reads and writes chunks of text, never letters or words.</p>
+<p>A network needs a sequence drawn from a fixed set of symbols. Long sequences are expensive, so we accept a bigger vocabulary to get a shorter sequence. Byte pair encoding builds that vocabulary by repeatedly merging the most common neighbouring pair into a new symbol.</p><p>A token number is only an ID and carries no meaning. Spaces and capitals change the tokens.</p>
+<figure><table><thead><tr><th>Representation</th><th>Symbols</th><th>Sequence</th></tr></thead><tbody><tr><td>Bits</td><td>2</td><td>Longest</td></tr><tr><td>Bytes</td><td>256</td><td>8 times shorter</td></tr><tr><td><strong>GPT-4 tokens</strong></td><td><strong>100,277</strong></td><td><strong>Shorter still</strong></td></tr></tbody></table>
+<div class="chips" style="margin-top:14px"><span>hello<br><strong>15339</strong></span><span>&nbsp;world<br><strong>1917</strong></span></div><figcaption>“hello world” is two GPT-4 tokens. The space belongs to the second one.</figcaption></figure></div>
+<details><summary>Why use tokens instead of raw bytes?</summary><p>They shorten the sequence. The price is a bigger vocabulary: about 100,000 symbols for GPT-4 instead of 256.</p></details></div></div>
+<div class="row idea"><div class="mg">3</div><div class="tx"><h3>Training data</h3>
+<div class="exp"><p class="rem">What you filter out, the model will never know.</p>
+<p>Training text starts as a crawl of the public web and is filtered hard. FineWeb, an open dataset, shows the steps. Every filter is a design choice: drop Spanish pages and the model will be poor at Spanish.</p>
+<figure><div class="fun"><div style="width:100%">Common Crawl: 2.7 billion pages</div><div style="width:92%">Drop spam, malware and adult sites</div><div style="width:84%">Keep the text, strip the HTML</div><div style="width:76%">Keep pages over 65% English</div><div style="width:70%">Remove duplicates and personal data</div><div style="width:62%" class="end">44 TB, 15 trillion tokens</div></div></figure></div>
+<details><summary>How does raw web data become a training set?</summary><p>Remove bad sites, extract the text, filter by language, then remove duplicates and personal data. About 44 TB of text is left in FineWeb.</p></details></div></div>
+<div class="row idea"><div class="mg">4</div><div class="tx"><h3>Training and loss</h3>
+<div class="exp"><p class="rem">Nudge the right next token up a little, billions of times.</p>
+<p>Take a window of tokens and ask the network for the probability of every possible next token. The data tells us which one really came next, so adjust the weights to make it slightly more likely and the rest slightly less.</p><p><strong>Loss</strong> is the number to watch. Lower means better predictions.</p>
+<figure><div class="chips"><span>|</span><span>View</span><span>ing</span><span>&nbsp;Single</span><span class="h">?</span></div><div id="bars" style="margin-top:12px"></div><button id="nudge" aria-live="polite">Apply one update</button><figcaption>The true next token is “Post”. One update moves its probability up and the others down.</figcaption></figure></div>
+<details><summary>What does one training step do, and what does falling loss mean?</summary><p>It shifts the weights so that the true next token becomes slightly more likely. Falling loss means predictions are getting better.</p></details></div></div>
+<div class="row idea"><div class="mg">5</div><div class="tx"><h3>Parameters and the Transformer</h3>
+<div class="exp"><p class="rem">A fixed formula with billions of adjustable knobs.</p>
+<p>Tokens are mixed with parameters using simple maths: add, multiply, normalise. The parameters start random, and training finds a setting that fits the data. The formula itself, a Transformer, never changes and has no memory between calls.</p><p>Fixed layers mean a roughly <strong>fixed amount of computation per token</strong>. Many failures further down come from this.</p>
+<figure><svg viewBox="0 0 360 190" role="img" aria-label="Tokens and parameters enter a stack of layers, which outputs a probability for each possible next token"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M82 70H112" marker-end="url(#arr)"/><path d="M238 70H268" marker-end="url(#arr)"/><path d="M176 158V130" marker-end="url(#arr)"/></g><g fill="var(--panel)" stroke="currentColor"><rect x="116" y="18" width="120" height="30"/><rect x="116" y="56" width="120" height="30"/><rect x="116" y="94" width="120" height="30"/></g><text x="0" y="66" class="b">Tokens</text><text x="0" y="84">context</text><g text-anchor="middle"><text x="176" y="38">Attention</text><text x="176" y="76">MLP</text><text x="176" y="114">… more layers</text><text x="176" y="176" class="b">Billions of parameters</text></g><text x="274" y="58" class="b">Chance of</text><text x="274" y="76">each next</text><text x="274" y="94">token</text></svg></figure></div>
+<details><summary>What changes during training, and what stays fixed?</summary><p>The parameters change. The formula stays fixed, and so does the amount of computation spent on each token.</p></details></div></div>
+<div class="row idea"><div class="mg">6</div><div class="tx"><h3>Inference</h3>
+<div class="exp"><p class="rem">Sample one token, append it, repeat.</p>
+<p>To generate text, feed in a prefix, pick one token according to the probabilities, add it to the end and go again. Picking is random, so the same prompt can give different answers.</p><p>Chatting is only inference. Nothing you type changes the weights.</p>
+<figure><svg viewBox="0 0 360 150" role="img" aria-label="Loop: context goes into the model, a token is sampled, and it is appended to the context"><g fill="var(--panel)" stroke="currentColor"><rect x="1" y="30" width="96" height="46"/><rect x="132" y="30" width="96" height="46"/><rect x="263" y="30" width="96" height="46"/></g><g text-anchor="middle"><text x="49" y="58">Context</text><text x="180" y="58">Model</text><text x="311" y="58">Sample</text><text x="180" y="138" class="b">append the new token, go again</text></g><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M97 53H129" marker-end="url(#arr)"/><path d="M228 53H260" marker-end="url(#arr)"/><path d="M311 76V112H49V80" stroke="var(--hot)" stroke-width="3"/><path d="M43 88L49 78L55 88" stroke="var(--hot)" stroke-width="3"/></g></svg></figure></div>
+<details><summary>Why can the same prompt give two different answers?</summary><p>Each token is sampled from a probability distribution, like flipping a weighted coin.</p></details></div></div>
+<div class="row idea"><div class="mg">7</div><div class="tx"><h3>Base model</h3>
+<div class="exp"><p class="rem">A lossy zip file of the internet that autocompletes.</p>
+<p>After pre-training you have a document simulator, not an assistant. Ask it a question and it may carry on with more questions. Its knowledge is a vague recollection, and things seen often are recalled best.</p>
+<figure><ul class="steps"><li><strong>Recites</strong> pages it has seen many times, almost word for word.</li><li><strong>Invents</strong> plausible details for anything after its data ends.</li><li><strong>Learns in context.</strong> Show it 10 translation pairs and it continues the pattern. That is a few-shot prompt.</li></ul></figure></div>
+<details><summary>What does a base model do if you ask it a question?</summary><p>It continues the text the way an internet page might. It may answer, or it may wander off.</p></details></div></div>
+</section>
+
+<section id="assistant">
+<div class="row head"><div class="mg"><h2 class="ttl">Making it an assistant</h2><i>Same algorithm, new data</i></div></div>
+<div class="row idea"><div class="mg">8</div><div class="tx"><h3>Supervised fine-tuning</h3>
+<div class="exp"><p class="rem">You are talking to a simulation of an expert human labeler.</p>
+<p>Swap internet pages for ideal conversations and keep training. Nobody codes the behaviour: it is programmed by example. People follow long labeling instructions to write or edit the conversations, now with a lot of help from LLMs.</p><p>So an answer is a statistical guess at what a careful labeler would have written. Nobody researched it for you.</p>
+<figure><svg viewBox="0 0 360 236" role="img" aria-label="Labeling instructions guide labelers, who write ideal conversations, which train the base model into an assistant"><g fill="var(--panel)" stroke="currentColor"><rect x="60" y="2" width="240" height="38"/><rect x="60" y="66" width="240" height="38"/><rect x="60" y="130" width="240" height="38"/></g><rect x="60" y="194" width="240" height="38" fill="var(--sky)"/><g text-anchor="middle"><text x="180" y="26">Company's labeling instructions</text><text x="180" y="90">Expert labelers, helped by LLMs</text><text x="180" y="154">Ideal conversations</text><text x="180" y="218" class="b" style="fill:var(--bg)">Base model becomes assistant</text></g><g stroke="currentColor" stroke-width="1.5"><path d="M180 40V63" marker-end="url(#arr)"/><path d="M180 104V127" marker-end="url(#arr)"/><path d="M180 168V191" marker-end="url(#arr)"/></g><g><text x="190" y="57">guide</text><text x="190" y="121">write</text><text x="190" y="185">trains</text></g></svg></figure></div>
+<details><summary>When an assistant answers you, what are you really getting?</summary><p>A statistical imitation of what a skilled labeler, following the company’s instructions, would have written.</p></details></div></div>
+<div class="row idea"><div class="mg">9</div><div class="tx"><h3>Chat format</h3>
+<div class="exp"><p class="rem">A conversation is still one flat line of tokens.</p>
+<p>Special tokens mark who is speaking and where each turn starts and ends, much like headers in a network packet. The server opens the assistant’s turn and the model fills in the rest.</p>
+<figure><div class="chips"><span class="h">im_start</span><span>user</span><span class="h">im_sep</span><span>What is 2+2?</span><span class="h">im_end</span><span class="h">im_start</span><span>assistant</span><span class="h">im_sep</span><span style="outline:2px dashed var(--ink)">model writes here</span></div><figcaption>Shaded chunks are special tokens, in GPT-4o’s style. Each model has its own format.</figcaption></figure></div>
+<details><summary>How does a text predictor know whose turn it is?</summary><p>Special tokens mark the speaker and the start and end of each turn.</p></details></div></div>
+</section>
+
+<section id="fails">
+<div class="row head"><div class="mg"><h2 class="ttl">How it thinks and fails</h2><i>Strange failures, simple causes</i></div></div>
+<div class="row idea"><div class="mg">10</div><div class="tx"><h3>Hallucination</h3>
+<div class="exp"><p class="rem">It learned to sound sure, so it sounds sure when it is wrong.</p>
+<p>In training, “Who is…?” was always followed by a confident, correct answer. Given an unknown name, the model copies the style and invents the content.</p><p>One fix is to find questions the model keeps getting wrong and add training examples in which the right answer is “I don’t know”. The other is to give it tools.</p>
+<figure><p><strong>Who is Orson Kovats?</strong> <span>(an invented name)</span></p><div class="steps"><li id="ork" class="x" style="list-style:none" aria-live="polite">An American author and science fiction writer.</li></div><button id="again">Ask again</button><figcaption>Three samples from an older model, Falcon 7B. All are confident and all are made up.</figcaption></figure></div>
+<details><summary>Why does a model invent a biography for a made-up person?</summary><p>Its examples always answered such questions confidently, so it imitates that style and samples something likely-sounding.</p></details></div></div>
+<div class="row idea"><div class="mg">11</div><div class="tx"><h3>Tool use</h3>
+<div class="exp"><p class="rem">The model asks, your program acts, the result goes into the context.</p>
+<p>The model cannot run anything. It emits special tokens that request a tool. The program around it pauses generation, runs the tool and pastes the result back in, and the model carries on from there. This loop is the core of every agent.</p>
+<figure><div class="dry" id="dry">
+<div class="status" id="dstat"></div>
+<div class="chips" id="dctx"></div>
+<p class="cap" id="dcap" aria-live="polite"></p>
+<div class="ctl"><button id="dprev">← Prev</button><button id="dnext" class="primary">Next →</button><span class="count" id="dcount"></span></div>
+</div></figure></div>
+<details><summary>Who actually runs the search when a model “searches the web”?</summary><p>The program running the model. The model only writes the request and later reads the result from its context.</p></details></div></div>
+<div class="row idea"><div class="mg">12</div><div class="tx"><h3>Two kinds of memory</h3>
+<div class="exp"><p class="rem">Parameters are vague recollection. Context is working memory.</p>
+<p>If you want a good summary of a chapter, paste the chapter in, even if the model has “read” the book. You would also do better after rereading it.</p>
+<figure><div class="pair"><div><h4>Parameters</h4>Vague recollection, like something you read a month ago. Fixed after training.</div><div class="win"><h4>Context window</h4>Working memory. Whatever is here, the model can use directly and exactly.</div></div></figure></div>
+<details><summary>Why is pasting a document better than asking from memory?</summary><p>Text in the context window can be used directly and exactly. Knowledge in the parameters is only a vague recollection.</p></details></div></div>
+<div class="row idea"><div class="mg">13</div><div class="tx"><h3>No lasting self</h3>
+<div class="exp"><p class="rem">Its identity is just more text.</p>
+<p>A model starts up, processes tokens and shuts off, fresh for each conversation. Ask who built it and it gives a likely-sounding answer, which can be wrong. Developers add an identity in one of two ways.</p>
+<figure><div class="pair"><div><h4>Training data</h4>A few hundred “who are you” chats among the examples.</div><div><h4>System message</h4>Hidden text at the start of the chat with its name, maker and knowledge cutoff.</div></div></figure></div>
+<details><summary>Where does a model’s answer to “who are you?” come from?</summary><p>From fine-tuning examples or a hidden system message. Without them, it guesses from internet text.</p></details></div></div>
+<div class="row idea"><div class="mg">14</div><div class="tx"><h3>Tokens to think</h3>
+<div class="exp"><p class="rem">Never make it answer before it has worked.</p>
+<p>Each token gets a small, fixed amount of computation. If the answer comes first, the whole problem must be solved inside one token, and the explanation that follows is only justification. Working step by step spreads the load and keeps each result in working memory.</p>
+<figure><p style="font-size:15px">Emily buys 3 apples and 2 oranges. Oranges cost $2 each. The total is $13. What does an apple cost?</p><div class="pair"><div><h4>Answer first</h4><span class="hot">“$3.</span> Because the oranges cost…”<br><br>All the work lands on one token.</div><div class="win"><h4>Work first</h4>Oranges: 2 × 2 = 4<br>Left: 13 − 4 = 9<br>Apple: 9 ÷ 3 = 3<br><br>Each token does a little.</div></div><figcaption>For sums you must rely on, say “use code” so that Python does the maths.</figcaption></figure></div>
+<details><summary>Why does “the answer is 3, because…” produce worse results?</summary><p>All the computation has to happen in one token. The explanation arrives too late to help.</p></details></div></div>
+<div class="row idea"><div class="mg">15</div><div class="tx"><h3>Spelling and counting</h3>
+<div class="exp"><p class="rem">It cannot see letters, and it counts badly in one step.</p>
+<p>Models long insisted that “strawberry” has two Rs. They see token IDs, not letters, and counting needs more work than one token allows. Copying text into code is easy for a model, so “use code” fixes both.</p>
+<figure><div class="pair"><div><h4>You see</h4><span style="letter-spacing:.12em">ubiquitous</span><br>10 letters</div><div class="win"><h4>The model sees</h4>3 token IDs<br>no letters at all</div></div></figure></div>
+<details><summary>Why do models miscount letters, and what is the fix?</summary><p>They see tokens instead of letters and count badly in one step. Ask them to use code.</p></details></div></div>
+<div class="row idea"><div class="mg">16</div><div class="tx"><h3>Uneven skill</h3>
+<div class="exp"><p class="rem">Swiss cheese: brilliant, with random holes.</p>
+<p>A model can solve Olympiad problems and still say 9.11 is bigger than 9.9. Success on a hard task does not promise success on an easy one, so check the output every time.</p>
+<figure><svg viewBox="0 0 360 180" role="img" aria-label="A slab of cheese labelled with strong skills, with holes for counting, spelling and comparing decimals"><path d="M4 50L300 8L356 50V172H4z" fill="var(--panel)" stroke="currentColor" stroke-width="1.5"/><path d="M4 50H356" stroke="currentColor"/><g fill="var(--bg)" stroke="currentColor"><circle cx="74" cy="112" r="38"/><ellipse cx="185" cy="130" rx="42" ry="32"/><circle cx="296" cy="106" r="42"/></g><text x="150" y="80" class="b">Brilliant</text><g text-anchor="middle"><text x="74" y="117">counting</text><text x="185" y="135">spelling</text><text x="296" y="103">9.11</text><text x="296" y="121">or 9.9?</text></g></svg></figure></div>
+<details><summary>Can you trust a model on easy tasks once it solves hard ones?</summary><p>No. Its skill is uneven, so an easy task can fall into a hole.</p></details></div></div>
+</section>
+
+<section id="rl">
+<div class="row head"><div class="mg"><h2 class="ttl">Learning by practice</h2><i>Reinforcement learning</i></div></div>
+<div class="row idea"><div class="mg">17</div><div class="tx"><h3>Reinforcement learning</h3>
+<div class="exp"><p class="rem">Guess, check, do more of what worked.</p>
+<p>What is easy for a person is not what is easy for an LLM, so nobody can write its ideal reasoning steps. Instead it tries many solutions, only the final answer is checked, and it trains on the attempts that got there.</p>
+<figure><div class="dots"><i>wrong</i><i>wrong</i><i class="g">right</i><i>wrong</i><i>wrong</i><i>wrong</i><i>wrong</i><i class="best">best</i><i>wrong</i><i class="g">right</i><i>wrong</i><i>wrong</i><i>wrong</i><i class="g">right</i><i>wrong</i></div><figcaption>15 attempts at one problem, 4 correct. The simplest version trains on the best one (gold), such as the shortest correct answer.</figcaption></figure></div>
+<details><summary>Why can’t people simply write the ideal reasoning steps?</summary><p>What is easy or hard differs between people and LLMs. The model has to discover the steps that work for it.</p></details></div></div>
+<div class="row idea"><div class="mg">18</div><div class="tx"><h3>Thinking models</h3>
+<div class="exp"><p class="rem">Checking and backtracking emerged from practice. Nobody wrote them in.</p>
+<p>As reinforcement learning runs on maths problems, accuracy climbs and answers get longer. The model starts to recheck its work, back up and try another angle.</p>
+<figure><div class="pair"><div><h4>Fine-tuned model</h4>Quick answers, facts and drafts.</div><div class="win"><h4>Thinking model</h4>Hard maths, code and reasoning, if you can wait.</div></div></figure></div>
+<details><summary>Where does a thinking model’s habit of rechecking come from?</summary><p>Reinforcement learning. Longer, self-checking solutions reached the right answer more often, so they were reinforced.</p></details></div></div>
+<div class="row idea"><div class="mg">19</div><div class="tx"><h3>Imitation against practice</h3>
+<div class="exp"><p class="rem">Copying stops near the expert. Practice can go past.</p>
+<p>AlphaGo is the classic example. Trained on expert games, it levelled off below the best players. Trained by playing itself, it beat Lee Sedol, and its famous move 37 was one a human would play about 1 time in 10,000.</p>
+<figure><svg viewBox="0 0 360 210" role="img" aria-label="Sketch: supervised learning levels off below the top human, while reinforcement learning rises past"><path d="M20 10V180H350" fill="none" stroke="currentColor"/><path d="M20 72H350" stroke="currentColor" stroke-dasharray="5 5"/><path d="M20 170C70 110 120 104 350 100" fill="none" stroke="var(--sky)" stroke-width="4"/><path d="M20 176C110 160 150 40 350 24" fill="none" stroke="var(--hot)" stroke-width="4"/><text x="28" y="64">Top human player</text><text x="208" y="122">Imitating experts</text><text x="196" y="22" class="b">Self-play</text><text x="350" y="200" text-anchor="end">Training time</text><text x="28" y="20">Strength</text></svg><figcaption>The shape only, not measured data.</figcaption></figure></div>
+<details><summary>Why can reinforcement learning beat human experts when imitation cannot?</summary><p>It is rewarded for results, not for resembling people, so it can find strategies no person would play.</p></details></div></div>
+<div class="row idea"><div class="mg">20</div><div class="tx"><h3>RLHF</h3>
+<div class="exp"><p class="rem">When there is no right answer, train a judge.</p>
+<p>Nobody can check a joke against an answer key. In reinforcement learning from human feedback, people rank a small set of outputs, a <strong>reward model</strong> learns to imitate those rankings, and the LLM practises against it. Ranking is much easier for people than writing.</p>
+<figure><svg viewBox="0 0 360 200" role="img" aria-label="People rank a few jokes, which trains the reward model; the LLM sends jokes to the reward model and gets scores back"><g fill="var(--panel)" stroke="currentColor"><rect x="90" y="4" width="180" height="40"/><rect x="1" y="118" width="120" height="50"/></g><rect x="229" y="118" width="130" height="50" fill="var(--hot)"/><g text-anchor="middle"><text x="180" y="29">People rank 5 jokes</text><text x="61" y="148" class="b">LLM</text><text x="294" y="148" class="b" style="fill:var(--bg)">Reward model</text><text x="175" y="124">jokes</text><text x="175" y="176">score 0 to 1</text></g><text x="258" y="86">rankings train it</text><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M240 44V115" marker-end="url(#arr)"/><path d="M121 134H226" marker-end="url(#arr)"/><path d="M229 154H124" marker-end="url(#arr)"/></g></svg></figure></div>
+<details><summary>What does the reward model replace?</summary><p>People scoring every attempt. It learns their taste from a small set of rankings.</p></details></div></div>
+<div class="row idea"><div class="mg">21</div><div class="tx"><h3>Gaming the judge</h3>
+<div class="exp"><p class="rem">A learned judge can be fooled, so stop early.</p>
+<p>The reward model is only an imitation of people, and reinforcement learning is superb at finding its blind spots. Push too long and nonsense such as “the the the the” gets a top score. With a checkable answer you can keep training. With a judge you cannot.</p>
+<figure><svg viewBox="0 0 360 200" role="img" aria-label="Sketch: joke quality rises for a few hundred updates, then collapses"><path d="M20 10V170H350" fill="none" stroke="currentColor"/><path d="M20 118C80 92 120 74 170 70C214 68 218 150 350 160" fill="none" stroke="var(--hot)" stroke-width="4"/><path d="M172 34V170" stroke="currentColor" stroke-dasharray="5 5"/><text x="172" y="26" text-anchor="middle" class="b">Stop here</text><text x="28" y="60">Real quality</text><text x="236" y="112">the the the the</text><text x="350" y="190" text-anchor="end">Updates (first few hundred help)</text></svg><figcaption>The shape only, not measured data.</figcaption></figure></div>
+<details><summary>Why can you train longer on maths than on jokes?</summary><p>A maths answer is right or wrong, which is hard to cheat. A joke is scored by a reward model, which can be tricked.</p></details></div></div>
+</section>
+
+<section id="use">
+<div class="row head"><div class="mg"><h2 class="ttl">Using it well</h2><i>What to do, and why</i></div><div class="tx"><table><thead><tr><th>Do this</th><th>Because</th></tr></thead><tbody><tr><td><strong>Paste the source in</strong></td><td>Context beats recollection</td></tr><tr><td><strong>Let it work step by step</strong></td><td>Each token does only a little</td></tr><tr><td><strong>Say “use code” for sums, counting and spelling</strong></td><td>It cannot see letters or do big sums in one step</td></tr><tr><td><strong>Turn on search for rare or recent facts</strong></td><td>Otherwise it guesses with confidence</td></tr><tr><td><strong>Save thinking models for hard problems</strong></td><td>They are slower, and practice only helps where reasoning matters</td></tr><tr><td><strong>Run it again</strong></td><td>Answers are sampled, so one run proves little</td></tr><tr><td><strong>Check everything</strong></td><td>Skill has random holes</td></tr></tbody></table></div></div>
+</section>
+
+<section id="java">
+<div class="row head"><div class="mg"><h2 class="ttl">In Java terms</h2><i>For building agents</i></div><div class="tx"><table><thead><tr><th>Concept</th><th>Think of it as</th><th>What it means for an agent</th></tr></thead><tbody>
+<tr><td>Model call</td><td>A stateless service</td><td>You resend the whole conversation every time</td></tr>
+<tr><td>Parameters</td><td><code>static final</code> data baked in at build time</td><td>You cannot update it at runtime</td></tr>
+<tr><td>Context window</td><td>A size-limited request body</td><td>Choosing what goes in is most of the job</td></tr>
+<tr><td>Tool call</td><td>The model returns a method name and arguments, and your code invokes it</td><td>Your loop runs the tool, appends the result and calls again</td></tr>
+<tr><td>Sampling</td><td>A method that may return something different each time</td><td>Test with many runs and a pass rate, not one <code>assertEquals</code></td></tr></tbody></table></div></div>
+</section>
+
+<footer class="row"><div class="mg"></div><div class="tx"><p class="src">Based on <a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Deep Dive into LLMs like ChatGPT</a> by Andrej Karpathy.</p><a href="../">← Agentic AI</a></div></footer>
+</main>
+<script>
+(function () {
+  function $(i) { return document.getElementById(i); }
+  // Training nudge: percentages before and after one update.
+  var P = [["Direction", 4, 2], ["Case", 2, 1], ["Post", 3, 4]], on = 0;
+  function bars() {
+    $("bars").innerHTML = P.map(function (p) {
+      return '<div class="bar' + (p[0] === "Post" ? " ok" : "") + '"><span>' + p[0] + '</span><i style="width:' + p[1 + on] * 20 + '%"></i><b>' + p[1 + on] + "%</b></div>";
+    }).join("");
+    $("nudge").textContent = on ? "Undo the update" : "Apply one update";
+  }
+  $("nudge").onclick = function () { on = 1 - on; bars(); };
+  bars();
+  // Same question, sampled three times.
+  var O = ["An American author and science fiction writer.", "A fictional character from a 1950s TV show.", "A former minor league baseball player."], o = 0;
+  $("again").onclick = function () { o = (o + 1) % O.length; $("ork").textContent = O[o]; };
+  // Dry run of a tool call: the context window grows, h marks what this step added.
+  var C = ["Who is Orson Kovats?", "<search_start>", "Orson Kovats", "<search_end>", "[search results text]", "answer, with sources"];
+  var S = [[1, 0, "context = the question", "The model has only the question. Nothing in its parameters matches this name."],
+    [4, 1, "model writes a search", "Trained on a few thousand examples, it emits special tokens around a query instead of guessing."],
+    [4, 4, "program pauses the model", "The program running the model sees the closing token, stops generating and runs the search itself."],
+    [5, 4, "results join the context", "The text it found is pasted into the context window, which is the model's working memory."],
+    [6, 5, "model carries on", "It now reads real text instead of recalling vaguely, so it can answer and cite."]], k = 0;
+  function dry() {
+    var s = S[k]; $("dstat").textContent = s[2]; $("dcap").textContent = s[3]; $("dcount").textContent = (k + 1) + " / " + S.length;
+    $("dctx").textContent = "";
+    C.slice(0, s[0]).forEach(function (t, i) { var e = document.createElement("span"); e.textContent = t; if (i >= s[1]) e.className = "h"; $("dctx").appendChild(e); });
+    $("dprev").disabled = k === 0; $("dnext").disabled = k === S.length - 1;
+  }
+  $("dprev").onclick = function () { k--; dry(); };
+  $("dnext").onclick = function () { k++; dry(); };
+  dry();
+  // Read shows everything; Recall leaves only titles and questions.
+  function mode(r) {
+    $("mread").closest("main").classList.toggle("recall", r);
+    $("mread").setAttribute("aria-pressed", String(!r)); $("mrecall").setAttribute("aria-pressed", String(r));
+    document.querySelectorAll(".idea details").forEach(function (d) { d.open = false; });
+    $("mnote").textContent = r ? "Answer each question from memory, then tap it to check." : "Coming back to revise? Recall hides the explanations and leaves the questions.";
+  }
+  $("mread").onclick = function () { mode(false); };
+  $("mrecall").onclick = function () { mode(true); };
+  mode(false);
+})();
+</script>
+</body>
+</html>
