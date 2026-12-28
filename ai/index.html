@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Notes</title>
+<meta name="description" content="Visual notes on how LLMs and AI agents work, one lecture at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../dsa/theme.css">
+<script src="../dsa/theme.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+main { max-width: 1000px; margin: 0 auto; padding: 56px 22px 48px; }
+.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 40px; }
+.mg { text-align: right; }
+.ttl { border-top: 2px solid var(--ink); padding-top: 6px; font-weight: 700; font-size: 24px; line-height: 1.2; text-transform: lowercase; margin: 0; }
+.mg i { display: block; margin-top: 4px; line-height: 1.3; }
+.mg .note { color: var(--muted); font-size: 15.5px; line-height: 1.4; margin-top: 28px; }
+.mg .themesw { margin-top: 18px; justify-content: flex-end; flex-wrap: wrap; }
+.tx { max-width: 36em; }
+.lede { font-size: 20px; margin: 0 0 28px; hyphens: auto; }
+ol.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0 0 16px; }
+.toc a { display: flex; gap: 8px; align-items: baseline; color: var(--ink); text-decoration: none; }
+.toc a b { font: 700 19px var(--caps); text-transform: lowercase; }
+.toc a::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--muted); transform: translateY(-4px); }
+.toc a span { order: 2; color: var(--muted); }
+.toc a:hover b, .toc a:focus-visible b { text-decoration: underline; text-underline-offset: 4px; }
+.toc a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.toc p { margin: 2px 0 0; color: var(--muted); font-size: 16px; line-height: 1.45; hyphens: auto; }
+footer { margin-top: 40px; }
+footer a { color: var(--ink); font-family: var(--caps); text-transform: lowercase; }
+@media (max-width: 720px) {
+  main { padding-top: 32px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .mg { text-align: left; margin-bottom: 20px; }
+  .mg .note { display: none; }
+  .mg .themesw { justify-content: flex-start; margin-left: -8px; }
+}
+</style>
+</head>
+<body>
+<main class="row">
+  <div class="mg" data-theme-slot>
+    <h1 class="ttl">AI notes</h1>
+    <i>One lecture at a time</i>
+    <div class="note">Times in the margin open the video at that point.</div>
+  </div>
+  <div class="tx">
+    <p class="lede">Visual notes on how LLMs and AI agents work. Pick a lecture, then follow the diagrams and small dry runs, and test yourself at the end.</p>
+    <ol class="toc">
+      <li><a href="llm-deep-dive/"><b>LLM Deep Dive</b><span>3 h 31 min</span></a>
+        <p>Andrej Karpathy's lecture on what sits behind ChatGPT: tokens, pre-training, fine-tuning, hallucination, tools and reinforcement learning, with the ideas in Java terms.</p></li>
+    </ol>
+    <footer><a href="/">← shubhamchaudhary.me</a></footer>
+  </div>
+</main>
+</body>
+</html>

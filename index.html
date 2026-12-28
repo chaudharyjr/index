@@ -36,6 +36,7 @@ section { margin-top: 56px; }
 h2 { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--faint); margin: 0 0 20px; }
 
 .feature { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; text-decoration: none; transition: border-color .15s; }
+.feature + .feature { margin-top: 12px; }
 .feature:hover { border-color: var(--accent); color: inherit; }
 .feature strong { display: block; font-weight: 600; }
 .feature span { color: var(--muted); font-size: 15px; }
@@ -83,6 +84,10 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
     <a class="feature" href="dsa/">
       <strong>DSA Revision <span class="arrow">→</span></strong>
       <span>Interactive dry runs of LeetCode solutions in Java, grouped by pattern. Starting with Binary Search.</span>
+    </a>
+    <a class="feature" href="ai/">
+      <strong>AI Notes <span class="arrow">→</span></strong>
+      <span>Visual notes on how LLMs and agents work, one lecture at a time. Starting with Karpathy's LLM deep dive.</span>
     </a>
   </section>
 
